@@ -1,0 +1,17 @@
+<html>
+	<head></head>
+	<body>
+		<script>
+			document.write("<span style="color:#ff0000;">@</span>")
+			var data = require('./data.json');
+			document.write(data['size'][0])
+			for(var i=0;i<data['size'][0];i++){
+				for(var j=0;j<data['size'][1];j++){
+					document.write("hello world")
+					document.write('<span style=\"color:' + data['colour'][j*data['size'][0]+i] + ';\">' + data['chars'][j*data['size'][0]+i] + "</span>");	
+				}
+				document.write("<br>")
+			}
+		</script>
+	</body>
+</html>
