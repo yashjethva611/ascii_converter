@@ -1,17 +1,42 @@
+<!DOCTYPE html>
 <html>
-	<head></head>
-	<body>
+	<head><script type="module" src="script.js"></script>
+<style>
+    Body {
+        background-color: black;
+    }
+</style>
+	</head>
+	<body bgcolor="black">
 		<script>
-			document.write("<span style="color:#ff0000;">@</span>")
-			var data = require('./data.json');
-			document.write(data['size'][0])
-			for(var i=0;i<data['size'][0];i++){
+			// Source - https://stackoverflow.com/a/34579496
+// Posted by Stano, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-15, License - CC BY-SA 4.0
+
+function readTextFile(file, callback) {
+    var rawFile = new XMLHttpRequest();
+    rawFile.overrideMimeType("application/json");
+    rawFile.open("GET", file, true);
+    rawFile.onreadystatechange = function() {
+        if (rawFile.readyState === 4 && rawFile.status == "200") {
+            callback(rawFile.responseText);
+        }
+    }
+    rawFile.send(null);
+}
+
+//usage:
+readTextFile("./data.json", function(text){
+    var data = JSON.parse(text);
+
+	for(var i=0;i<data['size'][0];i++){
 				for(var j=0;j<data['size'][1];j++){
-					document.write("hello world")
-					document.write('<span style=\"color:' + data['colour'][j*data['size'][0]+i] + ';\">' + data['chars'][j*data['size'][0]+i] + "</span>");	
+					document.write("<span style=\"color:" + data['colour'][j*data['size'][0]+i] + ";\">" + data['chars'][j*data['size'][0]+i] + "</span>");	
 				}
 				document.write("<br>")
 			}
+
+});
 		</script>
 	</body>
 </html>
